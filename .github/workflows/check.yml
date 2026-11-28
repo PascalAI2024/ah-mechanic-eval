@@ -1,0 +1,21 @@
+name: check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Scoring rules (tests fail on the old rules)
+        run: pip install pytest==9.1.1 && python -m pytest tests -q
+      - name: Published numbers match results/*.json
+        run: python report.py --check
+      - name: Scorer still reproduces the per-label counts
+        run: python -I score.py ho-ours-v5r ho-mechanic ho-base-seeds > /dev/null
