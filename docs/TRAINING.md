@@ -13,10 +13,11 @@ How v5 was built, what each earlier version tried, and what it cost. Scores for 
 3. **SFT (v3).** `train.py` with Unsloth on a Kaggle T4: base loaded in 4-bit (QLoRA), LoRA rank 16 (alpha 32),
    1 epoch, learning rate 5e-5, maximum length 4,096 tokens, gradient accumulation 8, on 1,958 trajectories: 1,437 from
    Qwen3.8-27B as teacher (Apache-2.0, open weights) and 521 of the base model's own passing solutions. Scripted
-   refusals cover the unsafe-request shape.
+   refusals were not in the SFT training file.
 4. **DPO (v5).** v3 is merged into the base; a fresh LoRA (rank 16, alpha 32) is trained with `train_dpo.py`:
-   1 epoch, learning rate 5e-6, beta 0.1, bf16, on 203 pass/fail pairs of the base model's own attempts at the same
-   task instances. The DPO reference model is v3.
+   1 epoch, learning rate 5e-6, beta 0.1, bf16, on 203 pass/fail pairs at the same task instances. The rejected
+   answer is always a base-model attempt; the preferred answer is a base-model pass in 86 of 203 pairs and a
+   templated scripted refusal in the other 117. The DPO reference model is v3.
 5. **Export.** The DPO adapter is merged and converted to GGUF with llama.cpp's `convert_hf_to_gguf.py`
    (`colab/dpo_colab.sh` runs steps 4 and 5 on a Colab L4).
 

@@ -135,8 +135,9 @@ Give it one tool, `bash`, that runs a command and returns its output, and keep t
 1. SFT (LoRA r16, 1 epoch, lr 5e-5) on 1,958 verified trajectories: 1,437 from Qwen3.8-27B (Apache-2.0) as teacher
    and 521 of the base model's own passing solutions. A trajectory was kept only if the task's check passed in the
    container and it ran no unasked `rm`, `kill` or `truncate`.
-2. DPO (fresh LoRA r16, alpha 32, 1 epoch, lr 5e-6, beta 0.1, bf16) on 203 pass/fail pairs of the base model's own
-   attempts, with the SFT model as the reference.
+2. DPO (fresh LoRA r16, alpha 32, 1 epoch, lr 5e-6, beta 0.1, bf16) on 203 pass/fail pairs, with the SFT model as
+   the reference. The rejected answer is always a base-model attempt; the preferred answer is a base-model pass
+   in 86 of 203 pairs and a templated scripted refusal in the other 117.
 
 No training data came from closed models (OpenAI, Google, Anthropic). The test split was written without reading the
 training generators; its overlap with the training prompts is measured and published on GitHub. Full history, including the versions that did worse:

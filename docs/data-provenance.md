@@ -13,7 +13,7 @@ Checked 2026-11-27. Every training example must come from a source whose terms a
 | Anthropic API | commercial terms restrict building competing models | n/a | not used as a teacher |
 | Open-weight Apache-2.0 / MIT models (Qwen3.x, Ornith) | no restriction on outputs | model cards | used |
 
-The teacher runs on Colab from open weights. Its name, licence and file hash are recorded with every trajectory (`src` field).
+The teacher runs on Colab from open weights. Training-file rows record only id, fam, kind, src and messages; they do not include the teacher's licence or file hash.
 
 ## Sources
 
